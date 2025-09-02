@@ -1,0 +1,102 @@
+-- Duplicator Script Loading Screen
+
+local player = game.Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+
+-- ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+screenGui.Parent = PlayerGui
+
+-- Main Frame (Dark Transparent Background)
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0.6, 0, 0.3, 0)
+frame.Position = UDim2.new(0.2, 0, 0.35, 0)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+frame.BackgroundTransparency = 0.3
+frame.Parent = screenGui
+
+-- Title
+local title = Instance.new("TextLabel", frame)
+title.Text = "Duplicator Script"
+title.Font = Enum.Font.Arcade -- Minecraft style
+title.TextScaled = true
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.BackgroundTransparency = 1
+title.Size = UDim2.new(1, 0, 0.3, 0)
+title.Position = UDim2.new(0, 0, 0, 0)
+
+-- Progress Bar Background
+local progressBarBg = Instance.new("Frame", frame)
+progressBarBg.Size = UDim2.new(0.9, 0, 0.1, 0)
+progressBarBg.Position = UDim2.new(0.05, 0, 0.5, 0)
+progressBarBg.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+progressBarBg.BackgroundTransparency = 0.4
+
+-- Progress Bar (White Transparent)
+local progressBar = Instance.new("Frame", progressBarBg)
+progressBar.Size = UDim2.new(0, 0, 1, 0)
+progressBar.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+progressBar.BackgroundTransparency = 0.3
+
+-- Loading Text
+local loadingText = Instance.new("TextLabel", frame)
+loadingText.Text = "Loading..."
+loadingText.Font = Enum.Font.Arcade
+loadingText.TextScaled = true
+loadingText.TextColor3 = Color3.fromRGB(255, 255, 255)
+loadingText.BackgroundTransparency = 1
+loadingText.Size = UDim2.new(1, 0, 0.2, 0)
+loadingText.Position = UDim2.new(0, 0, 0.65, 0)
+
+-- Extra Info Text (Bottom)
+local extraText = Instance.new("TextLabel", frame)
+extraText.Text = "take 3 min to Fill-checking all data"
+extraText.Font = Enum.Font.Arcade
+extraText.TextScaled = true
+extraText.TextColor3 = Color3.fromRGB(200, 200, 200)
+extraText.BackgroundTransparency = 1
+extraText.Size = UDim2.new(1, -20, 0, 24)
+extraText.Position = UDim2.new(0, 10, 0.85, 0)
+
+-- Info Tabs
+local info1 = Instance.new("TextLabel", frame)
+info1.Text = "Welcome to Duplicator Script"
+info1.Font = Enum.Font.Arcade
+info1.TextColor3 = Color3.fromRGB(255, 255, 255)
+info1.BackgroundTransparency = 1
+info1.Size = UDim2.new(1, -20, 0, 24)
+info1.Position = UDim2.new(0, 10, 0, 120)
+info1.TextScaled = true
+
+local info2 = Instance.new("TextLabel", frame)
+info2.Text = "Made by Dark Spawner"
+info2.Font = Enum.Font.Arcade
+info2.TextColor3 = Color3.fromRGB(200, 200, 200)
+info2.BackgroundTransparency = 1
+info2.Size = UDim2.new(1, -20, 0, 22)
+info2.Position = UDim2.new(0, 10, 0, 145)
+info2.TextScaled = true
+
+local info3 = Instance.new("TextLabel", frame)
+info3.Text = "3 min to be fill - Checking all dangerous data"
+info3.Font = Enum.Font.Arcade
+info3.TextColor3 = Color3.fromRGB(180, 180, 180)
+info3.BackgroundTransparency = 1
+info3.Size = UDim2.new(1, -20, 0, 22)
+info3.Position = UDim2.new(0, 10, 0, 170)
+info3.TextScaled = true
+
+-- Fill Animation (3 minutes)
+local totalTime = 180 -- 3 min
+local startTime = tick()
+
+while tick() - startTime < totalTime do
+	local progress = (tick() - startTime) / totalTime
+	progressBar.Size = UDim2.new(progress, 0, 1, 0)
+	wait(0.1)
+end
+
+-- Remove Loading Screen
+screenGui:Destroy()
